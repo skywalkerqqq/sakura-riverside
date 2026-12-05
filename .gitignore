@@ -1,0 +1,12 @@
+# Empty placeholder files / directories
+樱花落下的河畔.txt
+assets/
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

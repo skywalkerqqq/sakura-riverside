@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="樱花落下的河畔 —— 一个可以漫步、许愿与寄出春信的日式樱花河畔三维场景。">
+  <title>樱花落下的河畔 / 桜の舞う川辺</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="day">
+  <div id="app">
+    <canvas id="scene" aria-label="樱花河畔三维场景"></canvas>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="loader" id="loader">
+      <div class="loader-mark">桜</div>
+      <div class="loader-text">春をほどく<span>·</span></div>
+    </div>
+
+    <header class="masthead">
+      <div class="seal" aria-hidden="true"><span>桜</span></div>
+      <p class="kicker">A SPRING RIVERSIDE STUDY</p>
+      <h1>樱花落下的河畔</h1>
+      <p class="jp-title">桜の舞う川辺</p>
+      <p class="subtitle">一川春水，半岸花影。</p>
+    </header>
+
+    <nav class="theme-switch" aria-label="光线氛围">
+      <button type="button" data-theme-btn="day" class="active"><i></i>春日</button>
+      <button type="button" data-theme-btn="dusk"><i></i>黄昏</button>
+      <button type="button" data-theme-btn="night"><i></i>夜</button>
+    </nav>
+
+    <div class="tool-dock">
+      <button type="button" class="tool-btn" id="rainToggle" aria-pressed="false">
+        <span class="tool-icon rain-icon" aria-hidden="true"></span>
+        <span>樱雨</span>
+      </button>
+      <button type="button" class="tool-btn" id="postcardBtn">
+        <span class="tool-icon card-icon" aria-hidden="true"></span>
+        <span>春日明信片</span>
+      </button>
+    </div>
+
+    <p class="hint">
+      <span>拖动 · 环视</span><span>滚轮 · 远近</span><span>轻触 · 树冠 / 纸伞 / 短笺 / 茶屋</span>
+    </p>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 茶屋许愿 -->
+    <div class="modal" id="wishModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="wishModal"></div>
+      <section class="washi-panel wish-panel" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+        <button type="button" class="close-btn" data-close="wishModal" aria-label="关闭">×</button>
+        <p class="panel-kicker">TEAHOUSE WISH</p>
+        <h2 id="wishTitle">花見茶屋</h2>
+        <p class="panel-jp">流れる灯に、願いをのせて</p>
+        <p class="panel-copy">选一枚心愿，让河灯顺着春水，缓缓漂向桥下。</p>
+        <div class="wish-list">
+          <button type="button" class="wish-option" data-wish="peace">
+            <span class="wish-no">一</span>
+            <span class="wish-body"><b>平安</b><small>愿所念之人，岁岁平安。</small></span>
+            <span class="wish-arrow">→</span>
+          </button>
+          <button type="button" class="wish-option" data-wish="bond">
+            <span class="wish-no">二</span>
+            <span class="wish-body"><b>良縁</b><small>愿相逢的人，不再走散。</small></span>
+            <span class="wish-arrow">→</span>
+          </button>
+          <button type="button" class="wish-option" data-wish="spring">
+            <span class="wish-no">三</span>
+            <span class="wish-body"><b>春待ち</b><small>愿漫长冬日，终有花开。</small></span>
+            <span class="wish-arrow">→</span>
+          </button>
+        </div>
+        <div class="panel-foot">河灯将带着纸罩里的暖烛，漂过木桥。</div>
+      </section>
+    </div>
+
+    <!-- 红绳短笺 -->
+    <div class="modal" id="noteModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="noteModal"></div>
+      <section class="note-paper" role="dialog" aria-modal="true" aria-labelledby="notePoem">
+        <button type="button" class="close-btn" data-close="noteModal" aria-label="关闭">×</button>
+        <span class="note-thread" aria-hidden="true"></span>
+        <p class="panel-kicker">A NOTE IN THE BRANCHES</p>
+        <p class="note-poem" id="notePoem"></p>
+        <p class="note-copy" id="noteCopy"></p>
+        <p class="note-sign">— 系于花枝的春信</p>
+      </section>
+    </div>
+
+    <!-- 春日明信片 -->
+    <div class="modal postcard-modal" id="postcardModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="postcardModal"></div>
+      <section class="postcard-window" role="dialog" aria-modal="true" aria-labelledby="postcardTitle">
+        <header class="postcard-head">
+          <div>
+            <p class="panel-kicker">SPRING POSTCARD</p>
+            <h2 id="postcardTitle">春日明信片 <span>春の便り</span></h2>
+          </div>
+          <button type="button" class="close-btn" data-close="postcardModal" aria-label="关闭">×</button>
+        </header>
+        <div class="postcard-stage" id="postcardStage">
+          <div class="postcard-loading">正在研墨……</div>
+        </div>
+        <footer class="postcard-actions">
+          <p id="postcardStatus">印章落下的那一刻，春天就被记住了。</p>
+          <div>
+            <button type="button" class="ghost-btn" data-close="postcardModal">收起</button>
+            <button type="button" class="primary-btn" id="savePostcard" disabled>保存明信片</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
